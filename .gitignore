@@ -1,0 +1,7 @@
+handoff/
+outbox/
+evals/results/
+.course/.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
