@@ -1,0 +1,72 @@
+{
+  "business": "Heicoders Catering",
+  "title": "Buffet catering for offices and homes",
+  "effective_date": "2027-01-01",
+  "currency": "SGD",
+  "prices_before_gst": true,
+  "price_basis": "per guest",
+  "buffets": [
+    {
+      "id": "classic",
+      "name": "Classic Buffet",
+      "description": "8 dishes: rice, noodles, 2 mains, 2 vegetarian dishes, salad, fruit",
+      "price_per_guest": 22.80,
+      "min_guests": 30
+    },
+    {
+      "id": "premium",
+      "name": "Premium Buffet",
+      "description": "10 dishes: adds a seafood main and a signature dessert",
+      "price_per_guest": 32.80,
+      "min_guests": 30
+    },
+    {
+      "id": "vegetarian",
+      "name": "Vegetarian Buffet",
+      "description": "8 vegetarian dishes, no egg on request",
+      "price_per_guest": 21.80,
+      "min_guests": 20
+    }
+  ],
+  "add_ons": [
+    {
+      "id": "dessert",
+      "name": "Dessert add-on",
+      "description": "Kueh platter and chilled dessert",
+      "price_per_guest": 4.50
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks add-on",
+      "description": "Two chilled drinks dispensers",
+      "price_per_guest": 2.50
+    }
+  ],
+  "delivery": {
+    "name": "Delivery, mainland Singapore",
+    "description": "per address, set-up included",
+    "flat_fee": 40.00
+  },
+  "short_notice_surcharge": {
+    "description": "3 to 6 days' notice; on buffets and add-ons",
+    "rate_percent": 15,
+    "min_notice_days": 3,
+    "max_notice_days": 6
+  },
+  "large_order_discount": {
+    "description": "100 guests or more; off buffets and add-ons",
+    "rate_percent": 5,
+    "min_guests": 100
+  },
+  "gst": {
+    "description": "on the full amount",
+    "rate_percent": 9
+  },
+  "notes": {
+    "halal": "All menus halal-certified",
+    "lead_time": "Order at least 7 days ahead",
+    "email": "hello@heicoderscatering.sg",
+    "phone": "+65 6123 4567",
+    "terms": "Full terms on our ordering policies"
+  }
+}
