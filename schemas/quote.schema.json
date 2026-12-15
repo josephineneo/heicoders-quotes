@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "quote.schema.json",
+  "title": "Quote handoff file",
+  "description": "What the quote agent writes to handoff/quote-<id>.json. Money is text such as \"1153.58\". A missing or unclear value is null and is listed in needs_clarification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enquiry_id", "status", "reason", "customer", "occasion", "event_date",
+    "event_time", "enquiry_date", "guests", "dietary", "address", "lines",
+    "total_before_gst", "gst_rate_percent", "gst", "total",
+    "assumptions", "needs_clarification"
+  ],
+  "properties": {
+    "enquiry_id": { "type": "string", "pattern": "^[0-9]{2,}$" },
+    "status": { "enum": ["quoted", "not_quoted", "needs_clarification"] },
+    "reason": { "type": ["string", "null"] },
+    "customer": { "type": ["string", "null"] },
+    "occasion": { "type": ["string", "null"] },
+    "event_date": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "event_time": { "type": ["string", "null"] },
+    "enquiry_date": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "guests": { "type": ["integer", "null"], "minimum": 1 },
+    "dietary": { "type": ["string", "null"] },
+    "address": { "type": ["string", "null"] },
+    "lines": {
+      "type": ["array", "null"],
+      "items": { "$ref": "#/$defs/line" }
+    },
+    "total_before_gst": { "$ref": "#/$defs/money_or_null" },
+    "gst_rate_percent": { "$ref": "#/$defs/money_or_null" },
+    "gst": { "$ref": "#/$defs/money_or_null" },
+    "total": { "$ref": "#/$defs/money_or_null" },
+    "assumptions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "needs_clarification": { "type": "array", "items": { "$ref": "#/$defs/clarification" } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "quoted" } } },
+      "then": {
+        "properties": {
+          "reason": { "type": "null" },
+          "lines": { "type": "array", "minItems": 1 },
+          "total_before_gst": { "type": "string" },
+          "gst_rate_percent": { "type": "string" },
+          "gst": { "type": "string" },
+          "total": { "type": "string" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "not_quoted" } } },
+      "then": { "properties": { "reason": { "type": "string", "minLength": 1 } } }
+    },
+    {
+      "if": { "properties": { "status": { "const": "needs_clarification" } } },
+      "then": { "properties": { "needs_clarification": { "minItems": 1 } } }
+    }
+  ],
+  "$defs": {
+    "money_or_null": {
+      "type": ["string", "null"],
+      "pattern": "^-?[0-9]+\\.[0-9]{2}$|^[0-9]+$"
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "quantity_text", "amount"],
+      "properties": {
+        "description": { "type": "string", "minLength": 1 },
+        "quantity_text": { "type": "string" },
+        "amount": { "type": "string", "pattern": "^-?[0-9]+\\.[0-9]{2}$" }
+      }
+    },
+    "clarification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "reason"],
+      "properties": {
+        "field": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

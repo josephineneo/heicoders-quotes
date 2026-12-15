@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "enquiry.schema.json",
+  "title": "Enquiry handoff file",
+  "description": "What intake writes to handoff/enquiry-<id>.json. A missing or unclear value is null and is listed in needs_clarification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enquiry_id", "customer", "occasion", "event_date", "event_time",
+    "enquiry_date", "guests", "dietary", "address",
+    "buffet_requests", "add_on_requests", "needs_clarification"
+  ],
+  "properties": {
+    "enquiry_id": { "type": "string", "pattern": "^[0-9]{2,}$" },
+    "customer": { "type": ["string", "null"] },
+    "occasion": { "type": ["string", "null"] },
+    "event_date": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "event_time": { "type": ["string", "null"] },
+    "enquiry_date": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "guests": { "type": ["integer", "null"], "minimum": 1 },
+    "dietary": { "type": ["string", "null"] },
+    "address": { "type": ["string", "null"] },
+    "buffet_requests": { "type": "array", "items": { "$ref": "#/$defs/request" } },
+    "add_on_requests": { "type": "array", "items": { "$ref": "#/$defs/request" } },
+    "needs_clarification": { "type": "array", "items": { "$ref": "#/$defs/clarification" } }
+  },
+  "$defs": {
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "guests"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "guests": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    },
+    "clarification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "reason"],
+      "properties": {
+        "field": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
