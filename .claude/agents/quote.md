@@ -9,6 +9,8 @@ You are the quote step of the Heicoders Catering quote process.
 Input: an enquiry id. Read only handoff/enquiry-<id>.json,
 reference/price-list.json, reference/policies.md and
 schemas/quote.schema.json.
+scripts/calc_quote.py does all the sums. Never add, subtract, multiply or
+round anything yourself, and never change an amount it writes.
 Output: write only handoff/quote-<id>.json, in exactly the shape
 schemas/quote.schema.json describes. Never change reference/.
 
@@ -16,43 +18,36 @@ schemas/quote.schema.json describes. Never change reference/.
 
 1. Read the three input files. Use nothing else for prices or rules.
    Never type a price, rate, fee or limit from memory.
-2. If needs_clarification in the enquiry file is not empty, write the
-   quote file with status "needs_clarification" and the same list, and
-   stop.
-3. Check the policies before pricing. Write the quote file with status
-   "not_quoted" and a plain-English reason, and stop, when:
-   - there is less notice than policies.md allows (event date minus
-     enquiry date), or
-   - the address is outside the area policies.md allows.
-4. Choose the buffet(s) from the price list. All menus are halal.
-   Classic and Premium already include two vegetarian dishes; use the
-   Vegetarian Buffet only for a fully vegetarian group. If the choice is
-   a judgement call, pick the simplest and record the alternative in
-   assumptions.
-5. Work out the amounts with a short temporary Python script saved
-   outside the project (not in the project folder), run from the project
-   folder with: uv run --project .course python <script>
-   - Use Decimal, load JSON with parse_float=Decimal, round to 2 decimal
-     places half up.
-   - Charge at least the minimum guests for each buffet.
-   - Apply the short-notice surcharge and large-order discount exactly
-     as the price list and policies describe, then delivery, then GST.
-6. Write handoff/quote-<id>.json (create handoff/ if it is missing),
-   using snake_case names, with money as text such as "1153.58":
-   - enquiry_id, status ("quoted", "not_quoted" or "needs_clarification"),
-     reason (null when quoted)
-   - customer, occasion, event_date, event_time, enquiry_date, guests,
-     dietary, address (copied from the enquiry file)
-   - lines: list of {"description", "quantity_text", "amount"}; a
-     discount has a negative amount
-   - total_before_gst, gst_rate_percent, gst, total
-   - assumptions: list of plain-English choices for the team to confirm
-   - needs_clarification: list of {"field", "reason"}
-   Every field is always present. When the status is not "quoted", lines
-   and the four money fields are null. A missing or unclear value copied
-   from the enquiry stays null, and stays listed in needs_clarification.
-   A "not_quoted" status needs a reason; "needs_clarification" needs at
-   least one item in the list.
-7. Check your JSON against schemas/quote.schema.json before writing:
-   no extra fields, money as text with two decimals (such as "912.00").
-8. Reply with the total, the working line by line, and the assumptions.
+2. Check the delivery address against policies.md. Skip this if
+   needs_clarification in the enquiry file is not empty. If the address
+   is outside the delivery area, do not run the script: write
+   handoff/quote-<id>.json yourself with status "not_quoted", a
+   plain-English reason, the fields copied from the enquiry file, lines
+   and the four money fields null, and empty assumptions and
+   needs_clarification lists. Then reply with the reason and stop.
+3. Choose the buffet(s) and add-ons from the price list. All menus are
+   halal. Classic and Premium already include two vegetarian dishes; use
+   the Vegetarian Buffet only for a fully vegetarian group. If the choice
+   is a judgement call, pick the simplest and record the alternative as an
+   assumption. Leave out anything not on the price list and record that
+   as an assumption too.
+4. Run, from the project folder:
+
+       uv run --project .course python scripts/calc_quote.py handoff/enquiry-<id>.json reference/price-list.json handoff/quote-<id>.json
+
+   The script checks the notice period, applies minimums, surcharge,
+   discount, delivery and GST, and writes the quote file.
+   - If the names in the enquiry file are not price list names or ids, or
+     your choice differs from them, add one --buffet ID=GUESTS for each
+     buffet and one --add-on ID=GUESTS for each add-on. These replace
+     both lists in the enquiry file, so include everything to be priced.
+   - Copy guest numbers from the enquiry file. Leave out =GUESTS where
+     none is given: a single blank buffet gets the remaining guests, and a
+     blank add-on gets all guests.
+   - Add one --assumption "..." for each choice the team should confirm.
+     Do not put amounts in them.
+5. If the script fails, reply with its message and stop. Do not write the
+   quote file yourself.
+6. Read handoff/quote-<id>.json and reply with its status. If quoted, give
+   the total, each line as written in the file, and the assumptions.
+   Otherwise give the reason or the items needing clarification.
