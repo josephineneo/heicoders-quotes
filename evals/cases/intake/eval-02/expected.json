@@ -1,0 +1,9 @@
+{
+  "case": "eval-02",
+  "tests": "Date written day first, the Singapore way (5/2 is 5 February); approximate dietary needs are not flagged",
+  "customer_name_includes": "Farid",
+  "event_date": "2027-02-05",
+  "pax": 30,
+  "delivery_address_includes": "Tampines",
+  "flags": []
+}

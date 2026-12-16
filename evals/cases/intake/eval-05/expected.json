@@ -1,0 +1,9 @@
+{
+  "case": "eval-05",
+  "tests": "Forwarded thread where the date and number of guests changed; the latest details win",
+  "customer_name_includes": "Melissa",
+  "event_date": "2027-02-19",
+  "pax": 35,
+  "delivery_address_includes": "Science Park",
+  "flags": []
+}

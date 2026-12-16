@@ -1,0 +1,9 @@
+{
+  "case": "eval-10",
+  "tests": "Four days' notice and a dish not on the menu; both are the Quote agent's decisions, so Intake flags neither",
+  "customer_name_includes": "Ben",
+  "event_date": "2027-01-30",
+  "pax": 35,
+  "delivery_address_includes": "Kallang Avenue",
+  "flags": []
+}

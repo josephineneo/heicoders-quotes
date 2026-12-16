@@ -1,0 +1,11 @@
+{
+  "case": "eval-07",
+  "tests": "No delivery address; \"our office as usual\" can't be priced or delivered to",
+  "customer_name_includes": "Wei Ming",
+  "event_date": "2027-02-26",
+  "pax": 30,
+  "delivery_address_includes": null,
+  "flags": [
+    "delivery_address"
+  ]
+}

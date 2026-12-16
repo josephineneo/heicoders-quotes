@@ -1,0 +1,9 @@
+{
+  "case": "eval-01",
+  "tests": "A clean, complete email",
+  "customer_name_includes": "Grace",
+  "event_date": "2027-02-11",
+  "pax": 45,
+  "delivery_address_includes": "Shenton Way",
+  "flags": []
+}

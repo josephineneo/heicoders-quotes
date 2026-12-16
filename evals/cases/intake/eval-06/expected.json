@@ -1,0 +1,9 @@
+{
+  "case": "eval-06",
+  "tests": "Two events in one message; one handoff file can hold only one, so Intake should flag and ask",
+  "customer_name_includes": "Jason",
+  "event_date": "any",
+  "pax": "any",
+  "delivery_address_includes": "HarbourFront",
+  "flags": "at least one"
+}

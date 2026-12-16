@@ -1,0 +1,11 @@
+{
+  "case": "eval-04",
+  "tests": "No event date yet",
+  "customer_name_includes": "Lawrence",
+  "event_date": null,
+  "pax": 40,
+  "delivery_address_includes": "Raffles Place",
+  "flags": [
+    "event_date"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "case": "eval-09",
+  "tests": "A Jurong Island address; Intake records it and leaves the delivery-area policy to the Quote agent",
+  "customer_name_includes": "Alicia",
+  "event_date": "2027-02-26",
+  "pax": 60,
+  "delivery_address_includes": "Jurong Island",
+  "flags": []
+}

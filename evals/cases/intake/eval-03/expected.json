@@ -1,0 +1,11 @@
+{
+  "case": "eval-03",
+  "tests": "Guests given as an approximate number",
+  "customer_name_includes": "Siti",
+  "event_date": "2027-02-18",
+  "pax": null,
+  "delivery_address_includes": "Tai Seng",
+  "flags": [
+    "pax"
+  ]
+}
