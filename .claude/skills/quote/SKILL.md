@@ -6,10 +6,11 @@ description: Make a provisional PDF quote for one customer enquiry, always in th
 # Quote an enquiry
 
 Input: an enquiry id, for example 03. Output: outbox/quote-<id>.pdf, or
-outbox/reply-<id>.txt if the enquiry needs clarification first.
+outbox/reply-<id>.txt if the enquiry needs clarification first. No PDF
+is made if the checker flags the quote.
 
-The work is done by three agents, run one after another. Each reads the
-file the one before it wrote.
+The work is done by four agents, run one after another: intake, quote,
+checker and output.
 
 ## Steps
 
@@ -33,9 +34,19 @@ file the one before it wrote.
    handoff/quote-<id>.json. If the status is "not_quoted" (too little
    notice, or an address outside mainland Singapore) or
    "needs_clarification", tell me the reason and stop. Do not make a PDF.
-5. Run the output agent for this id. It reads handoff/quote-<id>.json
+5. Run the checker agent for this id. It checks the quote against the
+   enquiry, both handoff files and reference/, and writes
+   handoff/review-<id>.json. Read that file. Go on only if its result is
+   "pass". If the result is "flag", or the file is missing or cannot be
+   read, do not run the output agent. Do not change the quote yourself.
+   Give me a summary for staff, then stop:
+   - the customer, event date and quoted total
+   - each issue, with where it was found and its reason
+   - that no PDF was made in this run (say so if an older
+     outbox/quote-<id>.pdf is still there)
+6. Run the output agent for this id. It reads handoff/quote-<id>.json
    and writes outbox/quote-<id>.pdf. The layout is fixed inside that
    agent; do not change it.
-6. Tell me the total, show the working line by line from the quote
+7. Tell me the total, show the working line by line from the quote
    agent's reply, give the PDF path, and list any assumptions or choices
    I should confirm.
