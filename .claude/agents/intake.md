@@ -33,6 +33,10 @@ schemas/enquiry.schema.json describes. Never change anything in inbox/.
    {"field": <field name>, "reason": <plain-English reason>}.
    Guest count written as a range or "about" is unclear: use null and
    ask. needs_clarification is an empty list when nothing is missing.
+   The one exception is dietary: if the customer states no dietary
+   requirements, write "No dietary requirements" and do not list it in
+   needs_clarification. If they mention dietary needs but unclearly, it
+   is still unclear: use null and ask.
 4. Do not look at prices or policies and do not decide whether the
    enquiry can be quoted. That is the next step.
 5. Before writing, check your JSON against schemas/enquiry.schema.json:
