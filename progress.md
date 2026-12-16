@@ -5,7 +5,7 @@
 - The quote skill exists at .claude/skills/quote/SKILL.md and is committed.
 - Enquiry 03 was quoted earlier at S$1,153.58 including GST. outbox/quote-03.pdf is no longer in the folder.
 - The hooks, PDF script, validation and intake evals were committed and pushed to GitHub main on 2026-12-16 (74a83f1).
-- Four agents exist in .claude/agents/: intake (Read, Write), quote (Read, Write, Bash), checker (Read, Write), output (Read, Bash). The quote skill runs them in that order. The checker and the updated skill were committed to local main on 2026-12-16, not pushed.
+- Four agents exist in .claude/agents/: intake (Read, Write), quote (Read, Write, Bash), checker (Read, Write), output (Read, Bash). The quote skill runs them in that order. The checker and the updated skill were committed and pushed to GitHub main on 2026-12-16 (8365541).
 - scripts/calc_quote.py now does all the sums, with tests in tests/test_calc_quote.py (30 passing at the last run). The quote agent calls it instead of calculating.
 - scripts/render_quote.py now makes the PDF and adds a row to outbox/runs.csv, with tests in tests/test_render_quote.py. The output agent calls it, so the layout is no longer inside the agent. All 55 tests passed at the last run.
 - schemas/enquiry.schema.json and schemas/quote.schema.json exist.
@@ -14,7 +14,7 @@
 - evals/graders/intake.py marks one handoff file against one expected.json. The quote grader is not built.
 - evals/run_evals.py runs the intake cases, five at a time, each in a temporary copy of the project that holds the enquiry but not expected.json. Results go to evals/results/.
 - Enquiry 09 has been quoted: outbox/quote-09.pdf, total S$1,382.67 including GST. Nothing has been sent.
-- handoff/ holds enquiry files for 01, 02, 06, 08 and 09, and a quote file for 09.
+- handoff/ holds enquiry files for 01, 02, 06, 08 and 09, and a quote file for 09. It also holds quote-07.json and review-07.json from a checker test.
 - Enquiry 01 was quoted once at S$1,233.88. It was then run again, stopped on missing dietary needs, and left a draft reply, outbox/reply-01.txt. Nothing has been sent.
 - Enquiries 02, 06 and 08 were run through the quote skill and each needs clarification, so no quote or PDF was made. Draft replies to the customers are in outbox/reply-02.txt, reply-06.txt and reply-08.txt. They have not been sent.
 
@@ -78,7 +78,8 @@
 - validate.py has no tests yet (tests/test_validate.py).
 - The intake agent also flags things such as an unnamed menu (buffet_requests) or event_time. The grader will fail those, so this is why four eval cases failed.
 - Intake eval run on 2026-12-16: 6 of 10 passed, about US$0.35 in all. 02, 04, 07 and 10 failed only for extra questions (dietary, event_time, occasion, add_on_requests); their names, dates, guest numbers and addresses passed. The intake agent has not been changed since.
-- The checker has not been run yet. Start a new session before trying it.
+- handoff/quote-07.json is a deliberately wrong test file: it charges 22 guests for the Premium Buffet, not the 30 minimum (S$830.14 instead of S$1,116.16). Replace it by quoting 07 properly; do not make a PDF from it.
+- The checker's one run, on that test file, flagged the minimum and gave S$1,116.16. It also flagged that handoff/enquiry-07.json is missing, so it did not check the quote against an enquiry file.
 - handoff/review-<id>.json has no schema, so the handoff hook does not check it.
 
 ## Next
